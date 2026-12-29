@@ -1,0 +1,13 @@
+PORTAFOLIO DE VIVIANA ACUÑA
+
+Abrir: doble clic en index.html (funciona sin instalar nada).
+Publicar: subir TODA esta carpeta a un hosting de páginas estáticas (Netlify, Cloudflare Pages, etc.).
+Cambiar textos, historias, videos o el número de WhatsApp: datos.js
+  (el número visible y los textos fijos están en index.html)
+Agregar una foto: guardar img/NOMBRE.webp y img/NOMBRE-s.webp (720 px de ancho),
+  anotar su ancho, alto y color en fotos.js y sumarla a GALERIA en datos.js.
+Al publicar, en index.html poner la dirección completa en og:image para que se vea la foto al compartir el enlace.
+
+IDIOMAS
+El botón ES / EN cambia el idioma. También puedes compartir la versión en inglés agregando ?lang=en al final de la dirección.
+Las traducciones están en idioma.js: a la izquierda el texto en español, a la derecha en inglés. Si cambias un texto en español, cámbialo también allí; si no, ese texto saldrá en español.

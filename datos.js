@@ -1,0 +1,158 @@
+// CONTENIDO DEL SITIO: aquí se cambian textos, historias y contacto.
+const WA = '573007001033';
+const IG = 'https://www.instagram.com/';
+
+const HISTORIAS = [
+  { id:'dorita', nombre:'La boda de Dorita', tipo:'Boda', fecha:'Publicada en mayo de 2025', lugar:'',
+    portada:'dorita-nube', foco:'50% 40%', segunda:'dorita-mesa-tres', video:'dorita', post:'DKALgLMuLcd',
+    texto:['Dorita es la gran amiga, la doctora de profesión y la mamá de corazón. Un día me llamó y me dijo: “Amiga, me caso y quiero que me ayudes”. Teníamos cinco meses para organizarlo todo.',
+      'Los nervios eran su constante preocupación; yo la animaba diciéndole que todo estaría bien. Y llegó ese gran momento: fui invitada de su matrimonio, y planner también.'],
+    fotos:['dorita-ceremonia','dorita-beso-iglesia','dorita-altar','dorita-damas','dorita-arco','dorita-celebra','dorita-salon','dorita-centro-alto','dorita-mesa-tres','dorita-mesa-imperial','dorita-medicos','dorita-equipo'],
+    creditos:[['Fotografía','ramirocaicedofotografia']] },
+  { id:'sin-prisa', nombre:'Sin prisa', tipo:'Boda', fecha:'Publicada en mayo de 2026', lugar:'',
+    portada:'novios-puerta', foco:'50% 60%', segunda:'novia-ventana', post:'DYGXb3qjlRt',
+    texto:['“Caminar a tu lado, sin prisa, por este camino que se llama vida, amándonos sin tiempo y sin medidas.”'],
+    fotos:['novia-ramo','novia-velo','novia-ventana','novios-puerta'], creditos:[['Fotografía','ramirocaicedofotografia']] },
+  { id:'lecy-jose', nombre:'Lecy & José', tipo:'Boda', fecha:'6 de junio de 2026', lugar:'Hotel Movich',
+    portada:'lecy-jose-fiesta', foco:'50% 30%', segunda:'lecy-mesa-velas', video:'lecy-jose', vertical:true, post:'DaO2E3EDn5u',
+    texto:['Hay bodas que se planean con la mente y otras que se organizan con el corazón. Acompañarlos en la planificación del día más importante de sus vidas me recordó por qué amo tanto ser wedding planner.',
+      'Telas cayendo desde el techo, flores blancas, velas y un guiño muy especial: su perrito, protagonista del número de la mesa seis.'],
+    fotos:['lecy-jose-save-the-date','lecy-jose-mar','lecy-jose-muralla','lecy-retoque','lecy-lista','lecy-mesa-larga','lecy-mesa-seis','lecy-mesa-redonda','lecy-mesa-velas','viviana-montaje','lecy-jose-salon','lecy-jose-risas'],
+    creditos:[['Fotografía','andreshenaoph']] },
+  { id:'mia-xv', nombre:'Los XV de Mía', tipo:'Quince años', fecha:'Diciembre de 2024', lugar:'',
+    portada:'mia-vestido', foco:'50% 22%', segunda:'mia-mesas', video:'mia-xv', post:'DEDcmA7yFQK',
+    texto:['Oro rosa, flores colgando del techo y un trono para la protagonista. Mía, gracias por permitirnos ser parte de tu hermoso día.'],
+    fotos:['mia-salon','mia-trono','mia-mesas','mia-mesas-doradas','mia-barra','mia-equipo'], creditos:[['Foto y video','qualityfilms__']] },
+  { id:'lili-jhon', nombre:'Lili & Jhon', tipo:'Boda', fecha:'Publicada en diciembre de 2025', lugar:'',
+    portada:'lili-jhon', foco:'50% 40%', video:'lili-jhon', post:'DSvbjLJklFm',
+    texto:['“Encontrar el amor y la amistad en una persona lo es todo.” En esta ocasión fuimos cómplices de Lili y su esposo Jhon.'],
+    fotos:['lili-jhon'], creditos:[['Video','wilmeralarcon'],['Fotografía','efrainacostaph']] },
+  { id:'yeny-edwin', nombre:'Yeny & Edwin', tipo:'Boda de destino', fecha:'Publicada en noviembre de 2025', lugar:'Santa Marta',
+    portada:'yeny-edwin-jardin', foco:'48% 45%', segunda:'yeny-edwin-postres', post:'DQ4z3S6kglN',
+    texto:['Santa Marta fue la ciudad que escogieron para celebrar su boda. Fueron meses de preparación y logística para este hermoso evento, bajo las luces de un jardín.'],
+    fotos:['yeny-edwin-jardin','yeny-edwin-postres'], creditos:[['Fotografía','diegonavarro.26']] },
+  { id:'isa-xv', nombre:'Los XV de Isa', tipo:'Quince años', fecha:'Publicada en mayo de 2026', lugar:'',
+    portada:'isa-mirada', foco:'50% 25%', segunda:'isa-vestido', post:'DYDTj-wjkp7',
+    texto:['Azul noche, plata y espejos: una fiesta de quince pensada alrededor de un vestido inolvidable.'],
+    fotos:['isa-corona','isa-vestido','isa-mirada'], creditos:[] },
+  { id:'camilo-johannys', nombre:'Camilo & Johannys', tipo:'Boda', fecha:'Diciembre de 2026', lugar:'',
+    portada:'camilo-miradas', foco:'50% 60%', segunda:'camilo-johannys', video:'camilo-johannys', vertical:true, post:'Dhfhk_NzeOl',
+    texto:['Nuestra última boda de 2026. Fuimos cómplices de su unión: donde Dios sembró amor, guio sus caminos hacia nosotros para organizar la boda de sus sueños.',
+      'Más que un trabajo, somos tus aliados para tu día soñado.'],
+    fotos:['camilo-johannys','camilo-miradas'], creditos:[] },
+  { id:'tica-rafael', nombre:'Tica & Rafael', tipo:'Boda', fecha:'Publicada en julio de 2024', lugar:'Hotel Dann Carlton, Barranquilla',
+    portada:'tica-rafael', foco:'50% 25%', post:'C9dZ6_rvzYb',
+    texto:['Fuimos cómplices de una hermosa unión de amor, con arco de rosas, confeti y vallenato en vivo.'],
+    fotos:['tica-rafael'], creditos:[['Fotografía','ramirocaicedofotografia']] },
+];
+
+// Portada: tipos de evento que rotan
+const PORTADA = [
+  { nombre:'Bodas', foto:'dorita-nube', foco:'50% 42%' },
+  { nombre:'Quince años', foto:'quince-roja', foco:'50% 32%' },
+  { nombre:'Bautizos', foto:'dorita-mesa-imperial', foco:'50% 55%' },
+  { nombre:'Corporativos', foto:'lecy-mesa-larga', foco:'50% 60%' },
+  { nombre:'Bodas de destino', foto:'cartagena-noche', foco:'45% 40%', derecha:true },
+];
+
+// Tipos de evento: [nombre, texto, foto, encuadre, opción del formulario]
+const EVENTOS = [
+  ['Bodas','Religiosas, civiles, íntimas o de gran salón. También de destino: Santa Marta, Cartagena o donde sueñes.','novia-escaleras','50% 60%','Boda'],
+  ['Quince años','Temática propia, entrada triunfal y un montaje a la altura de la protagonista.','mia-vestido','55% 30%','Quince años'],
+  ['Cumpleaños','De los primeros añitos a las grandes décadas: una fiesta con tu estilo, tu música y tu gente.','mia-trono','58% 50%','Cumpleaños'],
+  ['Bautizos','Una celebración delicada y familiar, con flores, mesa de dulces y cada tiempo cuidado.','dorita-centro-alto','50% 30%','Bautizo'],
+  ['Corporativos','Cenas de gala, lanzamientos, aniversarios y fiestas de fin de año para tu empresa.','lecy-mesa-larga','40% 50%','Evento corporativo'],
+];
+
+// Galería: [foto, categoría, descripción]
+const GALERIA = [
+  ["dorita-nube","bodas","Primer baile entre nubes"],
+  ["pasillo-novios","bodas","Un instante a solas en el pasillo"],
+  ["quince-roja","quince","Una quinceañera entre flores"],
+  ["novia-escaleras","bodas","La cola del vestido en las escaleras"],
+  ["novios-techo-flores","bodas","Bajo un techo de flores y cristal"],
+  ["lecy-mesa-redonda","montajes","Centros altos y sillas doradas"],
+  ["novios-atardecer","bodas","Atardecer frente al mar"],
+  ["mia-vestido","quince","Los XV de Mía"],
+  ["novia-ramo-silvestre","bodas","Ramo de flores silvestres"],
+  ["dorita-ceremonia","bodas","Ceremonia en la iglesia"],
+  ["quince-esmeralda","quince","Vestido esmeralda para sus quince"],
+  ["velo-al-vuelo","bodas","El velo al vuelo"],
+  ["novios-puerta","bodas","Recién casados"],
+  ["novios-petalos","bodas","Sobre pétalos de rosa"],
+  ["dorita-mesa-tres","montajes","Velas, rosas y copas rosadas"],
+  ["cartagena-noche","viviana","Noche de bodas en Cartagena, con Viviana"],
+  ["novia-ventana","bodas","Antes de la ceremonia"],
+  ["fiesta-amigos","bodas","Un beso y toda la fiesta"],
+  ["lecy-mesa-larga","montajes","Mesa imperial bajo telas"],
+  ["detalles-novia","montajes","Zapatos, perfume y anillos"],
+  ["lecy-jose-mar","bodas","Frente al mar"],
+  ["dorita-centro-alto","montajes","Centro de mesa de hortensias"],
+  ["beso-altar","bodas","El beso frente al altar"],
+  ["novia-ramo","bodas","Ramo de rosas y pampas"],
+  ["dorita-arco","bodas","Un beso bajo el arco"],
+  ["novia-amigas","bodas","La novia y sus amigas"],
+  ["viviana-montaje","viviana","Los últimos detalles antes de abrir"],
+  ["mia-salon","quince","Techo de flores para Mía"],
+  ["viviana-novia-equipo","viviana","Viviana y su equipo con la novia"],
+  ["novia-azul","bodas","Novia con ramo azul"],
+  ["dorita-salon","bodas","El salón, solo para dos"],
+  ["lecy-mesa-seis","montajes","La mesa seis y su mejor amigo"],
+  ["isa-mirada","quince","Los XV de Isa"],
+  ["lecy-jose-fiesta","bodas","Lecy, José y Viviana"],
+  ["lecy-jose-save-the-date","bodas","Save the date de Lecy y José"],
+  ["viviana-byn","viviana","Tras bambalinas"],
+  ["copas-oliva","montajes","Copas verde oliva"],
+  ["dorita-damas","bodas","Dorita y sus damas"],
+  ["lecy-retoque","viviana","El último retoque de labial"],
+  ["mia-trono","quince","El trono de la quinceañera"],
+  ["yeny-edwin-jardin","bodas","Yeny y Edwin en Santa Marta"],
+  ["isa-corona","quince","Corona y neón"],
+  ["viviana-coordina","viviana","Coordinando cada minuto"],
+  ["dorita-mesa-imperial","montajes","Mesa imperial con flores blancas"],
+  ["dorita-beso-iglesia","bodas","El beso en la iglesia"],
+  ["mia-mesas","quince","Mesas en dorado y rosa"],
+  ["dorita-medicos","bodas","Cuando la novia es médica y sus amigos también"],
+  ["lecy-lista","viviana","Lista para su entrada"],
+  ["dorita-altar","bodas","En casa de Dios"],
+  ["lecy-mesa-velas","montajes","Flores bajas y velas altas"],
+  ["tica-rafael","bodas","Tica, Rafael y Viviana"],
+  ["isa-vestido","quince","Azul noche"],
+  ["lecy-jose-risas","bodas","Risas con los novios"],
+  ["yeny-edwin-postres","bodas","Mesa de postres"],
+  ["novia-velo","bodas","El velo"],
+  ["viviana-iglesia","viviana","Revisando la iglesia"],
+  ["mia-mesas-doradas","quince","Lentejuelas doradas"],
+  ["dorita-celebra","bodas","¡Casados!"],
+  ["lecy-jose-muralla","bodas","Paseo por la muralla"],
+  ["mia-barra","quince","Barra de bebidas"],
+  ["dorita-equipo","viviana","Con Dorita y su esposo"],
+  ["lecy-jose-salon","bodas","La entrada al salón"],
+  ["mia-equipo","viviana","El equipo"],
+  ["camilo-miradas","bodas","Camilo y Johannys"],
+  ["camilo-johannys","bodas","Camino a la fiesta"],
+  ["lili-jhon","bodas","Lili y Jhon"]
+];
+
+const VIDEOS = [
+  ['lecy-jose','Lecy & José','Así se vivió su boda','v','img/lecy-portada.webp'],['camilo-johannys','Camilo & Johannys','Nuestra última boda de 2026','v'],
+  ['dorita','La boda de Dorita','De los preparativos a la fiesta','h'],['miradas','Miradas de amor puro','Ustedes solo tienen que mirarse así','v'],
+  ['lili-jhon','Lili & Jhon','La película de su boda','h'],['mia-xv','Los XV de Mía','Una noche en oro rosa','h'],
+];
+
+const SERVICIOS = [
+  ['Organización completa','Planeamos contigo todo el camino, de la primera idea al último baile: proveedores, tiempos y logística en una sola mano.','fiesta-amigos'],
+  ['Diseño y ambientación','Flores, telas, luz, mesas y papelería pensadas como un solo ambiente. Los detalles no son solo detalles; ellos crean el diseño.','lecy-mesa-redonda'],
+  ['Coordinación y protocolo','Dirigimos el día completo, desde la ceremonia o el acto de apertura hasta el cierre, para que tú solo te ocupes de vivirlo.','viviana-iglesia'],
+  ['Eventos de destino','¿Santa Marta, Cartagena u otra ciudad? Llevamos la preparación y la logística hasta allá.','yeny-edwin-jardin'],
+];
+
+const PASOS = [
+  ['Nos conocemos','Me cuentas qué celebras, qué sueñas y qué fecha tienes en mente. Una conversación por WhatsApp es suficiente para empezar.','lecy-jose-save-the-date'],
+  ['Le damos forma','Definimos colores, flores, luz y mesas. Cada rincón debe contar algo de ti, como la mesa seis de Lecy y José.','lecy-mesa-seis'],
+  ['Organizamos todo','Listas eternas, cafés dobles y zapatos cómodos. Reunimos al equipo, coordinamos a los proveedores y cuidamos los tiempos.','novia-ramo-silvestre'],
+  ['Montamos la magia','Antes de que lleguen los invitados hay un momento de calma y precisión. Reviso cada servilleta, cada flor y cada vela.','viviana-montaje'],
+  ['Tú solo disfrutas','Estoy a tu lado hasta el último retoque de labial antes de tu gran entrada. Lo demás ya está en su lugar.','lecy-retoque'],
+];
+
+const ESTILOS = [['Duraznos y velas','lecy-mesa-velas'],['Blanco clásico','dorita-centro-alto'],['Verde oliva','copas-oliva'],['Azul noche','isa-vestido'],['Oro rosa','mia-trono'],['Otro, ¡hagámoslo realidad!','']];
